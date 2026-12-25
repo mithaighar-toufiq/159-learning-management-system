@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#159 Learning Management System - Advanced</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="side">
+    <div class="brand">
+      <svg width="44" height="44" viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="30" rx="4" fill="#0f4c4c"/><path d="M12 16h24M12 23h18M12 30h12" stroke="#f2b544" stroke-width="3" stroke-linecap="round"/><path d="M34 32l4 4 6-7" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+      <div><strong>LearnDesk</strong><span>#159 - Advanced</span></div>
+    </div>
+    <h1>Learning Management System</h1>
+    <p class="sub">Courses, lessons, enrollment, progress, quizzes and certificates. Demo / sample data only - stored in this browser.</p>
+    <label class="fld">Your name (student)
+      <input id="studentName" type="text" value="Aarav Kumar" maxlength="60">
+    </label>
+    <label class="fld">View as
+      <select id="roleSel"><option value="student">Student</option><option value="instructor">Instructor</option></select>
+    </label>
+    <nav class="nav" id="mainNav">
+      <button data-view="dashboard" class="active">Dashboard</button>
+      <button data-view="courses">Courses</button>
+      <button data-view="learning">My Learning</button>
+      <button data-view="quizzes">Quizzes</button>
+      <button data-view="certificates">Certificates</button>
+      <button data-view="instructor" id="instructorTab">Instructor Studio</button>
+    </nav>
+    <button id="resetBtn" class="ghost">Reset demo data</button>
+    <p class="note" id="roleNote">Student view: enroll, learn, take quizzes.</p>
+  </aside>
+
+  <main class="main">
+    <div id="msg" class="msg" role="status" aria-live="polite"></div>
+
+    <section id="view-dashboard" class="view active">
+      <h2>Dashboard</h2>
+      <div id="stats" class="stats"></div>
+      <div class="grid2">
+        <div class="card"><h3>Category mix</h3><div id="catMix"></div></div>
+        <div class="card"><h3>Recent quiz attempts</h3><div id="recentAttempts"></div></div>
+      </div>
+      <div class="card"><h3>Top courses by enrollment</h3><div id="topCourses"></div></div>
+    </section>
+
+    <section id="view-courses" class="view">
+      <h2>Course catalogue</h2>
+      <div class="toolbar">
+        <input id="courseSearch" type="search" placeholder="Search title, instructor, category">
+        <select id="catFilter"><option value="">All categories</option></select>
+        <select id="levelFilter"><option value="">All levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        <select id="courseSort"><option value="title">Sort: Title</option><option value="priceAsc">Price low to high</option><option value="priceDesc">Price high to low</option><option value="lessons">Most lessons</option><option value="enrolled">Most enrolled</option></select>
+      </div>
+      <div id="courseGrid" class="course-grid"></div>
+      <div id="courseDetail" class="card detail"></div>
+    </section>
+
+    <section id="view-learning" class="view">
+      <h2>My Learning</h2>
+      <p class="sub">Enrollments for the name in the sidebar. Tick lessons to update progress. 100% issues a certificate.</p>
+      <div id="enrollList"></div>
+    </section>
+
+    <section id="view-quizzes" class="view">
+      <h2>Quizzes</h2>
+      <div class="toolbar">
+        <select id="quizSel"></select>
+        <button id="startQuizBtn" class="primary">Start quiz</button>
+      </div>
+      <div id="quizArea" class="card"></div>
+      <div class="card"><h3>Attempt history</h3><div id="attemptList"></div></div>
+    </section>
+
+    <section id="view-certificates" class="view">
+      <h2>Certificates</h2>
+      <div class="toolbar"><input id="certSearch" type="search" placeholder="Search student, course or code"></div>
+      <div id="certList"></div>
+    </section>
+
+    <section id="view-instructor" class="view">
+      <h2>Instructor Studio</h2>
+      <p class="sub">Create and edit courses and lessons. Switch "View as" to Instructor to use this studio.</p>
+      <form id="courseForm" class="card form">
+        <h3 id="courseFormTitle">Add course</h3>
+        <input type="hidden" id="cfId">
+        <label>Title <input id="cfTitle" required maxlength="90" placeholder="e.g. Python Basics"></label>
+        <label>Instructor <input id="cfInstructor" required maxlength="60" placeholder="Instructor name"></label>
+        <label>Category <input id="cfCategory" required maxlength="40" placeholder="e.g. Programming"></label>
+        <label>Level <select id="cfLevel"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label>
+        <label>Price (INR) <input id="cfPrice" type="number" min="0" step="1" value="999"></label>
+        <label>Duration (weeks) <input id="cfWeeks" type="number" min="1" max="52" value="4"></label>
+        <label class="wide">Description <textarea id="cfDesc" rows="2" maxlength="300" placeholder="What will students learn?"></textarea></label>
+        <div class="row"><button type="submit" class="primary" id="cfSubmit">Save course</button>
+        <button type="button" id="cfCancel" class="ghost">Clear</button></div>
+        <p class="err" id="cfErr"></p>
+      </form>
+      <form id="lessonForm" class="card form">
+        <h3>Add lesson</h3>
+        <label>Course <select id="lfCourse"></select></label>
+        <label>Lesson title <input id="lfTitle" required maxlength="90"></label>
+        <label>Minutes <input id="lfMins" type="number" min="1" max="600" value="30"></label>
+        <label>Type <select id="lfType"><option>Video</option><option>Reading</option><option>Practice</option><option>Live class</option></select></label>
+        <button type="submit" class="primary">Add lesson</button>
+        <p class="err" id="lfErr"></p>
+      </form>
+      <div class="card"><h3>Manage courses</h3><div id="manageList"></div></div>
+      <div class="card"><h3>All students</h3><div id="studentList"></div></div>
+    </section>
+
+    <footer class="footer">Built by MITHAIGHAR TOUFIQ &middot; Project #159 Learning Management System (Advanced) &middot; Offline demo, sample data only</footer>
+  </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

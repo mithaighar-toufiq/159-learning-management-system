@@ -1,0 +1,23 @@
+{
+  "name": "159-learning-management-system",
+  "version": "1.0.0",
+  "description": "Learning Management System - Express backend with courses, students, enrollments and certificates REST API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "express",
+    "rest-api",
+    "nodejs"
+  ],
+  "author": "MITHAIGHAR TOUFIQ",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
